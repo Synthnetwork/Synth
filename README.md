@@ -4,6 +4,10 @@ A marketplace for AI model credits you can own. Credits trade on an order book a
 
 Live: [synthnet.work](https://synthnet.work) · App: [app.synthnet.work](https://app.synthnet.work) · $SYNTH on Ink: `0x6fd670881a5379be3658387dc5393bf3ccd29548`
 
+## Install as an app
+
+On Windows, macOS and Linux, open [app.synthnet.work](https://app.synthnet.work) in Chrome or Edge and click the install icon in the address bar (or **Install app** in the account menu). Synth then opens in its own window from the Start menu, Dock or app launcher. Browser wallet extensions keep working.
+
 ## Run locally
 
 ```powershell

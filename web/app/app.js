@@ -210,6 +210,11 @@ function signin() {
   });
 }
 
+// Chrome and Edge on Windows, macOS and Linux offer to install the app; keep the prompt for the menu button.
+let installEvt = null;
+addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvt = e; const b = document.getElementById('install'); if (b) b.hidden = false; });
+addEventListener('appinstalled', () => { installEvt = null; document.getElementById('install')?.setAttribute('hidden', ''); });
+
 function paintTop() {
   const t = $('#top-balance');
   if (t) t.textContent = usd(me.balances.USD.available);
@@ -229,10 +234,12 @@ async function render() {
         <a class="balance-pill" href="#/wallet" style="color:inherit;text-decoration:none" aria-label="USD balance"><span id="top-balance"></span></a>
         <div class="menu"><button id="menu-btn" aria-label="Account" aria-expanded="false"></button>
           <div class="menu-pop" id="menu-pop" hidden><span class="muted">Signed in as</span><b id="menu-name"></b>
-            <div class="swatches" role="radiogroup" aria-label="Color theme">${THEMES.map(([id, name, c]) => `<button type="button" role="radio" data-t="${id}" aria-label="${name}" title="${name}" style="background:${c}"></button>`).join('')}</div><button class="btn ghost small" id="out">Sign out</button></div></div>
+            <div class="swatches" role="radiogroup" aria-label="Color theme">${THEMES.map(([id, name, c]) => `<button type="button" role="radio" data-t="${id}" aria-label="${name}" title="${name}" style="background:${c}"></button>`).join('')}</div><button class="btn ghost small" id="install" hidden>Install app</button><button class="btn ghost small" id="out">Sign out</button></div></div>
       </div></header><main class="main" id="view"></main>`;
     $('#menu-btn').onclick = () => { const p = $('#menu-pop'); p.hidden = !p.hidden; $('#menu-btn').setAttribute('aria-expanded', String(!p.hidden)); };
     $('#out').onclick = signOut;
+    $('#install').hidden = !installEvt;
+    $('#install').onclick = async () => { const e = installEvt; installEvt = null; $('#install').hidden = true; await e?.prompt(); };
     $$('.swatches button').forEach((b) => (b.onclick = () => setTheme(b.dataset.t)));
   }
   $('#menu-btn').textContent = (me.user.name || '?')[0].toUpperCase();
