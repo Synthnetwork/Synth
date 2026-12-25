@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" data-theme="phosphor">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs | Synth</title>
+<meta name="description" content="Use Synth from code with the OpenAI-compatible Loop API.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#070907">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Synth">
+<meta property="og:title" content="Docs | Synth">
+<meta property="og:description" content="Use Synth from code with the OpenAI-compatible Loop API.">
+<meta property="og:url" content="https://synthnet.work/docs">
+<meta property="og:image" content="https://synthnet.work/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Synth: AI credits you can own.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://synthnet.work/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@300..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/term.css">
+</head>
+<body>
+<main class="wrap page">
+<section class="page-head"><h1>Docs</h1><p>Everything you need to call Synth models from your own code.</p></section>
+<div class="prose">
+<h2>Base URL and key</h2>
+<p>Requests go to <code>https://app.synthnet.work/v1</code>. Authenticate with a Loop key in the <code>Authorization: Bearer sk_loop_…</code> header. Create a key on the Loop page of the app.</p>
+<h2>List models</h2>
+<pre class="code">GET /v1/models</pre>
+<p style="margin-top:14px">Returns the model ids you can use, such as <code>deepseek-v3</code>, <code>llama-3.3-70b</code>, <code>qwen-2.5-72b</code> and <code>claude-opus-5.6</code>.</p>
+<h2>Chat completions</h2>
+<pre class="code">POST /v1/chat/completions
+{
+  "model": "deepseek-v3",
+  "messages": [{"role": "user", "content": "Hello"}],
+  "max_tokens": 512
+}</pre>
+<p style="margin-top:14px">The response uses the OpenAI format: <code>choices[0].message.content</code> holds the answer and <code>usage</code> the credits used. Streaming is not supported yet. Up to 20 messages and 1,024 output tokens per request.</p>
+<h2>Errors</h2>
+<ul><li><code>401</code>: the key is wrong or was replaced.</li><li><code>403 loop_paused</code>: the Loop is paused.</li><li><code>429 daily_limit</code>: the Loop reached its daily limit.</li><li><code>429 rate_limited</code>: more than 60 requests in a minute.</li><li><code>502</code>: the model is unavailable. Nothing is charged.</li></ul>
+<h2>Using an OpenAI SDK</h2>
+<pre class="code">import OpenAI from "openai";
+const client = new OpenAI({ baseURL: "https://app.synthnet.work/v1", apiKey: process.env.SYNTH_LOOP_KEY });
+const r = await client.chat.completions.create({ model: "deepseek-v3", messages: [{ role: "user", content: "Hello" }] });</pre>
+</div>
+</main>
+<footer id="foot"></footer>
+<script src="/term.js"></script>
+</body>
+</html>

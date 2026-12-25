@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-theme="phosphor">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security | Synth</title>
+<meta name="description" content="How Synth seals your prompts and what it keeps.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#070907">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Synth">
+<meta property="og:title" content="Security | Synth">
+<meta property="og:description" content="How Synth seals your prompts and what it keeps.">
+<meta property="og:url" content="https://synthnet.work/security">
+<meta property="og:image" content="https://synthnet.work/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Synth: AI credits you can own.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://synthnet.work/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@300..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/term.css">
+</head>
+<body>
+<main class="wrap page">
+<section class="page-head"><h1>Encrypted on your device. No copy kept.</h1>
+<p>Your chats are kept only on your own device. Synth's inference server and the model provider do read each message while they answer it. Here is exactly what happens to a message, who can read it, and what we keep.</p></section>
+<div class="prose">
+<h2>What happens when you send a message</h2>
+<ol><li>Your browser fetches the inference server's public key.</li><li>It makes a one-time key pair and agrees a secret with the server (ECDH on P-256, then HKDF-SHA256).</li><li>The message is encrypted with AES-256-GCM and sent as a sealed envelope.</li><li>The Synth inference server holds the private key that opens it. It decrypts the text in memory, sends it to the model provider (OpenRouter or Anthropic) to get the answer, and never writes it to disk or logs. The answer comes back encrypted with the same one-time secret.</li></ol>
+<h2>Who can read your message</h2>
+<ul><li><b>Every model</b> (DeepSeek V3, Llama, Qwen, Claude): load balancers, proxies and logs in between see only the encrypted envelope, but the Synth inference server and the model provider (OpenRouter or Anthropic) see the text while they answer it. You are trusting them not to keep it.</li>
+</ul>
+<h2>What we store</h2>
+<ul><li>Your account, balances, orders and the activity list you see in the app.</li><li>For each message: which model, how many credits it used, and when.</li><li>Never the words of your prompts or the answers.</li></ul>
+<h2>Where your chats live</h2>
+<p>Chat history is kept only in your browser, encrypted with a key the page itself cannot export. Clear your browser data and it is gone. Another device does not see it.</p>
+<h2>Model providers</h2>
+<p>To answer you, the inference server passes your message to the model's provider over an encrypted connection. Those providers have their own data policies.</p>
+<h2>Money</h2>
+<ul><li>Deposits are credited only after the network confirms them.</li><li>Withdrawals go only to wallets you have proven are yours by signing a message.</li><li>Every balance change is recorded in an append-only ledger.</li></ul>
+</div>
+</main>
+<footer id="foot"></footer>
+<script src="/term.js"></script>
+</body>
+</html>

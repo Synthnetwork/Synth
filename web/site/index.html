@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" data-theme="phosphor">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synth: AI model credits you can own</title>
+<meta name="description" content="Chat with any AI model. Prompts are encrypted on your device and Synth keeps no copy; the model provider reads them to answer. Trade, rent and lend the credits you hold, or give them to your agents.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#070907">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Synth">
+<meta property="og:title" content="Synth: AI model credits you can own">
+<meta property="og:description" content="Chat with any AI model. Prompts are encrypted on your device and Synth keeps no copy; the model provider reads them to answer. Trade, rent and lend the credits you hold, or give them to your agents.">
+<meta property="og:url" content="https://synthnet.work/">
+<meta property="og:image" content="https://synthnet.work/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Synth: AI credits you can own.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://synthnet.work/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@300..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/term.css">
+</head>
+<body>
+<main>
+  <section class="hero wrap" id="top">
+    <div>
+      <div class="badge fade"><i></i> testnet — live on base sepolia</div>
+      <h1>
+        <span data-scramble>AI credits</span>
+        <span data-scramble data-delay=".25">you can</span>
+        <span class="acc"><span data-scramble data-delay=".45">own.</span><span class="caret" aria-hidden="true"></span></span>
+      </h1>
+      <p class="lede fade" style="--y:12px;--d:.9s">Synth encrypts your prompt on your device and keeps no copy of it. The model provider still reads it to write the answer. Trade, rent and lend the credits behind every model, or hand them to your agents.</p>
+      <div class="ctas fade" style="--y:12px;--d:1.05s">
+        <button type="button" class="copy" data-copy="curl https://app.synthnet.work/v1/models"><span style="opacity:.6">$</span><span class="c">curl app.synthnet.work/v1/models</span><span class="k">copy</span></button>
+        <a class="ghost" href="https://app.synthnet.work">Open the app</a>
+      </div>
+    </div>
+    <div class="panel fade" style="--d:.3s">
+      <div class="pbar"><span id="rfile">render://torus.txt</span>
+        <div role="radiogroup" aria-label="Render mode" style="display:flex"><button type="button" role="radio" data-mode="ascii">ascii</button><button type="button" role="radio" data-mode="dither">dither</button></div></div>
+      <div class="render" id="render" role="img" aria-label="Animated 3D torus rendered as text characters"></div>
+      <div class="pbar"><span style="margin-right:8px">shape:</span>
+        <button type="button" data-shape="torus">torus</button><button type="button" data-shape="blob">blob</button><button type="button" data-shape="cube">cube</button><button type="button" data-shape="knot">knot</button>
+        <span class="hint">move your mouse ↻</span></div>
+    </div>
+  </section>
+
+  <div class="dither-line wrap" style="padding:0"></div>
+
+  <section class="sec wrap" id="loop">
+    <div class="split mid">
+      <div>
+        <div class="label">Loop</div>
+        <h2 class="h2" data-scramble>Point your agent here. That's the whole setup.</h2>
+        <p class="lede">Any OpenAI-compatible client works. Give an agent a Loop key and it pays for its own inference from a balance you fund, with a daily limit you set.</p>
+      </div>
+      <div class="term" role="img" aria-label="Terminal demo: an agent using a Synth Loop key">
+        <div class="tb"><i></i><i></i><i></i><span>~/research-agent — zsh</span></div>
+        <pre id="term" aria-hidden="true"></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="platform">
+    <div class="label">Markets</div>
+    <h2 class="h2" data-scramble style="max-width:820px">One balance. Six ways to use it.</h2>
+    <div class="grid6">
+      <div class="reveal" style="--y:16px"><article class="feat"><div class="demo" data-demo="swap"></div><div class="n">01</div><h3>Swap</h3><p>Turn one model's credits into another's in a single step, at a quoted minimum.</p></article></div>
+      <div class="reveal" style="--y:16px;--d:.06s"><article class="feat"><div class="demo" data-demo="book"></div><div class="n">02</div><h3>Buy and sell</h3><p>An order book for every model. Market or limit orders, with the price always between floor and list.</p></article></div>
+      <div class="reveal" style="--y:16px;--d:.12s"><article class="feat"><div class="demo" data-demo="rent"></div><div class="n">03</div><h3>Rent</h3><p>Need a model for a few hours? Rent credits instead of buying them, or list yours and earn.</p></article></div>
+      <div class="reveal" style="--y:16px"><article class="feat"><div class="demo" data-demo="lend"></div><div class="n">04</div><h3>Lend</h3><p>Lend credits you aren't using at the rate you choose. Borrowers lock collateral first.</p></article></div>
+      <div class="reveal" style="--y:16px;--d:.06s"><article class="feat"><div class="demo" data-demo="lease"></div><div class="n">05</div><h3>Lease</h3><p>Lock a lower price for 30 to 180 days and pay once, up front.</p></article></div>
+      <div class="reveal" style="--y:16px;--d:.12s"><article class="feat"><div class="demo" data-demo="perp"></div><div class="n">06</div><h3>Long and short</h3><p>Take a view on where a model's price is heading. Your worst case is known before you open.</p></article></div>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="map-sec">
+    <div class="label">Map</div>
+    <h2 class="h2" data-scramble style="max-width:760px">Everything Synth does, at a glance.</h2>
+    <div class="map" id="map"></div>
+  </section>
+
+  <section class="word wrap" id="word" aria-label="SEAL IT."><canvas aria-hidden="true"></canvas></section>
+
+  <section class="sec wrap split" id="prices-sec">
+    <div>
+      <div class="label">Prices</div>
+      <h2 class="h2" data-scramble>Today's prices, per 1M tokens.</h2>
+    </div>
+    <div class="rows" id="rows"><div><span class="muted">loading prices</span></div></div>
+  </section>
+
+  <section class="sec wrap" id="start-plans">
+    <div class="label">Start</div>
+    <h2 class="h2" data-scramble style="max-width:760px">Free to try. Pay per token after.</h2>
+    <div class="plans">
+      <div class="reveal"><div class="plan"><div class="muted" style="font-size:14px">testnet</div><div class="p">$0</div><div class="muted" style="margin-top:4px;font-size:14px">test balance</div>
+        <ul><li><span class="acc">+</span> $50 test balance a day</li><li><span class="acc">+</span> every model and market</li><li><span class="acc">+</span> encrypted chats</li></ul>
+        <a class="b" href="https://app.synthnet.work">Start testnet</a></div></div>
+      <div class="reveal" style="--d:.08s"><div class="plan hot"><span class="tag">recommended</span><div class="muted" style="font-size:14px">credits</div><div class="p">$0.90</div><div class="muted" style="margin-top:4px;font-size:14px">from, per 1M tokens</div>
+        <ul><li><span class="acc">+</span> 4 models, one balance</li><li><span class="acc">+</span> sell back at the floor any time</li><li><span class="acc">+</span> rent or lend what you don't use</li></ul>
+        <a class="b" href="https://app.synthnet.work/#/trade">Buy credits</a></div></div>
+      <div class="reveal" style="--d:.16s"><div class="plan"><div class="muted" style="font-size:14px">loop</div><div class="p">$0</div><div class="muted" style="margin-top:4px;font-size:14px">per agent key</div>
+        <ul><li><span class="acc">+</span> OpenAI-compatible API</li><li><span class="acc">+</span> daily spending limit</li><li><span class="acc">+</span> keys you can rotate</li></ul>
+        <a class="b" href="https://app.synthnet.work/#/loop">Create a Loop</a></div></div>
+    </div>
+  </section>
+</main>
+
+<section class="start" id="start">
+  <div class="dither-fill" aria-hidden="true"></div>
+  <div class="cta wrap">
+    <h2 class="h2" data-scramble>Own the credits you chat with.</h2>
+    <p class="lede">Sign in, claim a test balance and send your first encrypted prompt in under a minute.</p>
+    <div class="ctas">
+      <button type="button" class="copy" data-copy="curl https://app.synthnet.work/v1/models"><span style="opacity:.6">$</span><span class="c">curl app.synthnet.work/v1/models</span><span class="k">copy</span></button>
+      <a class="ghost" href="https://app.synthnet.work">Open the app</a>
+    </div>
+  </div>
+  <footer id="foot"></footer>
+</section>
+<script src="/term.js"></script>
+</body>
+</html>

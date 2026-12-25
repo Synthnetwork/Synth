@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-theme="phosphor">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loop | Synth</title>
+<meta name="description" content="Give each AI agent its own wallet, budget and API key.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#070907">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Synth">
+<meta property="og:title" content="Loop | Synth">
+<meta property="og:description" content="Give each AI agent its own wallet, budget and API key.">
+<meta property="og:url" content="https://synthnet.work/loop">
+<meta property="og:image" content="https://synthnet.work/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Synth: AI credits you can own.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://synthnet.work/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@300..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/term.css">
+</head>
+<body>
+<main class="wrap page">
+<section class="page-head"><h1>A wallet for every agent.</h1>
+<p>A Loop gives an agent its own balance, a default model, a daily spending limit and one API key. It works with any client that speaks the OpenAI chat format.</p></section>
+<div class="prose">
+<h2>Create a Loop</h2>
+<ol><li>Open Loop in the app and choose a name, a default model and a daily limit.</li><li>Copy the API key. It is shown only once.</li><li>Add funds from your wallet. You can move them back at any time.</li></ol>
+<h2>How it pays</h2>
+<p>Each request spends credits the Loop already holds. When it runs out, it buys what is missing on the market with its own balance, at the best price available. It never spends more than its daily limit.</p>
+<h2>Call it</h2>
+<pre class="code">curl https://app.synthnet.work/v1/chat/completions \
+  -H "Authorization: Bearer $SYNTH_LOOP_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"deepseek-v3","messages":[{"role":"user","content":"Hello"}]}'</pre>
+<p style="margin-top:14px">Leave out <code>model</code> to use the Loop's default. List the models with <code>GET /v1/models</code>.</p>
+<h2>Stay in control</h2>
+<ul><li>Pause a Loop and every call is refused until you resume it.</li><li>Replace its key and the old key stops working at once.</li><li>See today's calls and spending on its card.</li></ul>
+<p><a class="btn light" href="https://app.synthnet.work/#/loop">Create a Loop</a> <a class="btn ghost" href="/docs.html">Read the API docs</a></p>
+</div>
+</main>
+<footer id="foot"></footer>
+<script src="/term.js"></script>
+</body>
+</html>

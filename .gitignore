@@ -1,0 +1,13 @@
+node_modules/
+data/
+.env
+.env.*
+!.env.example
+.pglite*/
+.claude/
+# private research notes, not for publishing
+ANALISIS.md
+PROMPT.md
+# marketing and logo working files, kept out of the code repo
+content/
+logos/

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-theme="phosphor">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ | Synth</title>
+<meta name="description" content="Answers to common questions about Synth.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#070907">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Synth">
+<meta property="og:title" content="FAQ | Synth">
+<meta property="og:description" content="Answers to common questions about Synth.">
+<meta property="og:url" content="https://synthnet.work/faq">
+<meta property="og:image" content="https://synthnet.work/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Synth: AI credits you can own.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://synthnet.work/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@300..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/term.css">
+</head>
+<body>
+<main class="wrap page">
+<section class="page-head"><h1>Questions, answered.</h1></section>
+<div class="prose">
+<details><summary>What is a credit?</summary><p>One credit is one token on a specific model, counting what you send and what the model writes. DeepSeek credits work only with DeepSeek, Claude credits only with Claude, and so on. You can swap between them at any time.</p></details>
+<details><summary>Does Synth keep my chats?</summary><p>No. Your message is encrypted in your browser, decrypted in memory on the inference server and passed to the model provider to answer it. Synth never writes it to disk or logs; the provider follows its own data policy. Synth stores how many credits a message used, never its words. See <a href="/security.html">Security</a>.</p></details>
+<details><summary>Where is my chat history?</summary><p>Only in your browser, encrypted. It does not sync between devices, and clearing your browser data deletes it.</p></details>
+<details><summary>Why can't the price go above the list price?</summary><p>Synth issues new credits at the list price whenever someone wants to buy and nobody is selling lower. So nobody will pay more than that.</p></details>
+<details><summary>What is the floor?</summary><p>The price at which Synth buys credits back. You can always sell at the floor or better, so your credits always keep part of their value.</p></details>
+<details><summary>What is the difference between renting and leasing?</summary><p>Renting comes from other people's offers, for as little as an hour. Leasing comes from Synth for 30, 90 or 180 days at one fixed price. In both cases these credits are spent before your own, and unused ones don't carry over.</p></details>
+<details><summary>Can I lose money on a long or short?</summary><p>Yes, up to the collateral you lock when you open it, never more. Because prices stay between the floor and the list price, the most you can win and lose is known before you open.</p></details>
+<details><summary>What does Loop cost?</summary><p>Nothing extra. A Loop pays for the credits it uses, the same as you would.</p></details>
+<details><summary>How do I add or withdraw money?</summary><p>Send USDC on Base from your browser wallet. Withdrawals go back to a wallet you have linked, usually within a day.</p></details>
+<details><summary>Is this the live network?</summary><p>While Synth runs on Base Sepolia, balances are test money you can claim once a day. Nothing there has real value.</p></details>
+</div>
+</main>
+<footer id="foot"></footer>
+<script src="/term.js"></script>
+</body>
+</html>

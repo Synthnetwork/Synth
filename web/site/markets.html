@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-theme="phosphor">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markets | Synth</title>
+<meta name="description" content="Live prices for every model's credits on Synth.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#070907">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Synth">
+<meta property="og:title" content="Markets | Synth">
+<meta property="og:description" content="Live prices for every model&#x27;s credits on Synth.">
+<meta property="og:url" content="https://synthnet.work/markets">
+<meta property="og:image" content="https://synthnet.work/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Synth: AI credits you can own.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://synthnet.work/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@300..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/term.css">
+</head>
+<body>
+<main class="wrap page">
+<section class="page-head"><h1>Every model has a market.</h1>
+<p>Credits for each model trade on their own order book. The price can never go above the list price, where Synth issues new credits, or below the floor, where Synth buys them back.</p></section>
+<table class="mk" data-lease><thead><tr><th>Model</th><th class="hide-s">Maker</th><th class="n">List price</th><th class="n hide-s">Floor</th><th class="n hide-s">Lease 30d</th><th class="n hide-s">Lease 90d</th><th class="n hide-s">Lease 180d</th></tr></thead><tbody id="prices"><tr><td colspan="7" class="muted">Loading prices</td></tr></tbody></table>
+<div class="prose" style="padding-top:20px">
+<p class="muted">Prices are in US dollars per one million credits. One credit is one token, counting both what you send and what the model writes back.</p>
+<h2>How the price is set</h2>
+<p>Buy and sell orders from people meet on the order book. When there are no sellers, Synth issues new credits at the list price. When there are no buyers, Synth buys credits back at the floor. That keeps every price inside a known range.</p>
+<h2>The mark price</h2>
+<p>Long and short positions settle at the mark price. It is the volume-weighted price of trades in the last hour, or the middle of the order book when trading is thin. Synth's own issuing and buybacks never move it, so one small trade cannot push it around.</p>
+<h2>Leases</h2>
+<p>A lease gives you a fixed amount of credits for 30, 90 or 180 days at one locked price. Longer terms cost less per million. Leased credits are spent before your own, and whatever is left at the end of the term expires.</p>
+<p><a class="btn light" href="https://app.synthnet.work/#/trade">Open the market</a></p>
+</div>
+</main>
+<footer id="foot"></footer>
+<script src="/term.js"></script>
+</body>
+</html>
